@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Explorer 🌍</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f8fb;
+    color: #172b3a;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: white;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #078b83;
+}
+
+nav a {
+    text-decoration: none;
+    color: #263746;
+    margin-left: 25px;
+    font-weight: bold;
+}
+
+.hero {
+    min-height: 520px;
+    background:
+    linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.4)),
+    url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.search {
+    display: flex;
+    max-width: 550px;
+    margin: auto;
+    background: white;
+    border-radius: 40px;
+    overflow: hidden;
+}
+
+.search input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 16px 22px;
+    font-size: 16px;
+    min-width: 0;
+}
+
+.search button {
+    border: none;
+    background: #08a69a;
+    color: white;
+    padding: 16px 25px;
+    cursor: pointer;
+}
+
+section {
+    padding: 65px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #00000012;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #667784;
+    line-height: 1.5;
+}
+
+.card button {
+    margin-top: 15px;
+    padding: 10px 18px;
+    border: none;
+    background: #078b83;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.about {
+    background: #e3f5f3;
+    text-align: center;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+footer {
+    background: #142d3b;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+@media(max-width:650px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    section {
+        padding: 45px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🌍 WorldExplorer</div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#destinations">Explore</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <div>
+        <h1>Explore The World</h1>
+        <p>Discover amazing places, cultures and adventures.</p>
+
+        <div class="search">
+            <input type="text" id="searchInput"
+            placeholder="Search a country or destination...">
+            <button onclick="searchPlaces()">Search</button>
+        </div>
+    </div>
+</div>
+
+<section id="destinations">
+    <h2 class="section-title">🌎 Explore Destinations</h2>
+
+    <div class="grid" id="destinationGrid">
+
+        <div class="card" data-name="paris france">
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=700">
+            <div class="card-content">
+                <h3>🇫🇷 Paris, France</h3>
+                <p>Discover the Eiffel Tower, art, fashion and beautiful streets.</p>
+                <button onclick="explore('Paris, France')">Explore</button>
+            </div>
+        </div>
+
+        <div class="card" data-name="tokyo japan">
+            <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=700">
+            <div class="card-content">
+                <h3>🇯🇵 Tokyo, Japan</h3>
+                <p>Experience futuristic cities, ancient temples and Japanese culture.</p>
+                <button onclick="explore('Tokyo, Japan')">Explore</button>
+            </div>
+        </div>
+
+        <div class="card" data-name="switzerland">
+            <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=700">
+            <div class="card-content">
+                <h3>🇨🇭 Switzerland</h3>
+                <p>Explore snowy mountains, beautiful lakes and peaceful villages.</p>
+                <button onclick="explore('Switzerland')">Explore</button>
+            </div>
+        </div>
+
+        <div class="card" data-name="bali indonesia">
+            <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=700">
+            <div class="card-content">
+                <h3>🇮🇩 Bali, Indonesia</h3>
+                <p>Enjoy tropical beaches, green forests and amazing temples.</p>
+                <button onclick="explore('Bali, Indonesia')">Explore</button>
+            </div>
+        </div>
+
+        <div class="card" data-name="new york usa">
+            <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=700">
+            <div class="card-content">
+                <h3>🇺🇸 New York, USA</h3>
+                <p>Explore skyscrapers, Times Square and the Statue of Liberty.</p>
+                <button onclick="explore('New York, USA')">Explore</button>
+            </div>
+        </div>
+
+        <div class="card" data-name="india taj mahal">
+            <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=700">
+            <div class="card-content">
+                <h3>🇮🇳 India</h3>
+                <p>Discover historical monuments, colorful festivals and diverse cultures.</p>
+                <button onclick="explore('India')">Explore</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2 class="section-title">About WorldExplorer</h2>
+    <p>
+        WorldExplorer is your gateway to discovering our beautiful planet.
+        Explore countries, discover famous landmarks, learn about different
+        cultures and find inspiration for your next adventure.
+    </p>
+</section>
+
+<footer>
+    <p>🌍 WorldExplorer © 2026 | Discover The Beauty Of Earth</p>
+</footer>
+
+<script>
+function searchPlaces() {
+    let input = document.getElementById("searchInput")
+        .value.toLowerCase().trim();
+
+    let cards = document.querySelectorAll(".card");
+    let found = false;
+
+    cards.forEach(card => {
+        let name = card.dataset.name;
+
+        if (name.includes(input)) {
+            card.style.display = "block";
+            found = true;
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    if (!input) {
+        cards.forEach(card => card.style.display = "block");
+    } else if (!found) {
+        alert("Destination not found!");
+    }
+}
+
+function explore(place) {
+    let url = "https://www.google.com/search?q="
+        + encodeURIComponent(place + " travel attractions");
+    window.open(url, "_blank");
+}
+
+document.getElementById("searchInput")
+.addEventListener("keypress", function(event) {
+    if (event.key === "Enter") {
+        searchPlaces();
+    }
+});
+</script>
+
+</body>
+</html>
